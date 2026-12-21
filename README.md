@@ -1,20 +1,32 @@
-# Apache Web Server, Login Security, SSL/TLS Configuration and Wireshark Traffic Analysis
+# Apache Web Server, SSL/TLS Configuration and Wireshark Traffic Analysis
+
+![Apache](https://img.shields.io/badge/Web_Server-Apache-red)
+![Kali Linux](https://img.shields.io/badge/OS-Kali_Linux-blue)
+![OpenSSL](https://img.shields.io/badge/Security-OpenSSL-green)
+![Wireshark](https://img.shields.io/badge/Network_Analysis-Wireshark-blue)
+![Status](https://img.shields.io/badge/Project-Completed-success)
 
 ## Project Overview
 
-This project demonstrates the practical setup of an Apache web server, a simple login application, SSL/TLS configuration, HTTPS testing, and network traffic analysis using Wireshark.
+This project demonstrates the installation and configuration of an Apache web server, basic login application testing, SSL/TLS configuration, and network traffic analysis using Wireshark.
 
-The project explores the security differences between HTTP and HTTPS and demonstrates how TLS encryption protects application data during transmission.
+The practical exercises were completed in a Kali Linux virtual machine. I investigated how web communication works over HTTP and HTTPS, configured Apache to support encrypted connections, and examined the differences between readable HTTP traffic and encrypted HTTPS application data.
+
+This project strengthened my practical understanding of web server administration, certificate management, network security, and traffic analysis.
 
 ## Project Objectives
 
+The main objectives of this project were to:
+
 - Install and configure an Apache web server.
-- Create and test a simple login application.
-- Capture and analyse HTTP traffic using Wireshark.
-- Generate and configure a self-signed SSL certificate.
-- Enable HTTPS on Apache.
-- Inspect TLS handshakes and encrypted application data.
-- Compare HTTP and HTTPS traffic from a security perspective.
+- Create and test a basic login application.
+- Understand HTTP requests and responses.
+- Capture and analyse network traffic using Wireshark.
+- Generate a self-signed SSL/TLS certificate using OpenSSL.
+- Configure Apache to support HTTPS.
+- Inspect TLS handshake packets.
+- Identify encrypted application data.
+- Compare HTTP and HTTPS from a security perspective.
 
 ## Lab Environment
 
@@ -22,91 +34,126 @@ The project explores the security differences between HTTP and HTTPS and demonst
 |---|---|
 | Operating System | Kali Linux |
 | Virtualization | Oracle VirtualBox |
-| Web Server | Apache HTTP Server 2.4.72 |
-| Network Analysis Tool | Wireshark |
-| Encryption Tool | OpenSSL |
-| Browser | Mozilla Firefox |
-| Server IP | 10.0.2.15 |
-| HTTPS Protocol | TLS 1.3 |
+| Web Server | Apache 2.4.72 |
+| Cryptography Tool | OpenSSL 3.6.2 |
+| Network Analysis | Wireshark |
+| Web Browser | Firefox |
+| Web Server IP | `10.0.2.15` |
+| HTTP Address | `http://10.0.2.15` |
+| HTTPS Address | `https://10.0.2.15` |
+
+## Tools and Technologies
+
+- **Kali Linux:** Used as the practical laboratory operating system.
+- **Apache HTTP Server:** Used to host the web pages and serve HTTP/HTTPS requests.
+- **OpenSSL:** Used to generate the self-signed SSL/TLS certificate and private key.
+- **Wireshark:** Used to capture, inspect, and analyse network traffic.
+- **Firefox:** Used to access and test the hosted web application.
+- **VirtualBox:** Used to run the Kali Linux virtual machine.
 
 ## Practical Exercises
 
 ### Exercise 1: Apache Web Server and Login Application
 
-- Installed and configured Apache.
-- Verified the Apache default webpage.
-- Created a simple login application using HTML, CSS and JavaScript.
-- Tested successful and unsuccessful login attempts.
+**Activities performed:**
 
-Documentation: `documentation/01-apache-and-login-application.md`
+- Installed and started the Apache web server.
+- Verified the Apache default webpage.
+- Created a basic login application.
+- Tested successful and unsuccessful login attempts.
+- Verified the application behaviour in the browser.
+
+**Key learning:** Understanding basic web server installation, configuration, and application testing.
+
+**Documentation:** [View Exercise 1 – Apache and Login Application](documentation/01-apache-and-login-application.md)
 
 ### Exercise 2: HTTP Traffic Analysis
+
+**Activities performed:**
 
 - Captured HTTP traffic using Wireshark.
 - Applied the HTTP display filter.
 - Inspected HTTP GET requests.
-- Identified HTTP 200 OK responses.
-- Used Follow TCP Stream to inspect readable HTTP communication.
+- Examined HTTP response headers and the `200 OK` response.
+- Used Follow TCP Stream to inspect the returned webpage HTML.
 
-Documentation: `documentation/02-http-traffic-analysis.md`
+**Key learning:** HTTP application content can be readable during transmission because HTTP does not provide transport encryption.
+
+**Documentation:** [View Exercise 2 – HTTP Traffic Analysis](documentation/02-http-traffic-analysis.md)
 
 ### Exercise 3: SSL/TLS Configuration and HTTPS Testing
 
-- Generated a self-signed SSL certificate using OpenSSL.
-- Configured Apache to use the certificate and private key.
-- Enabled the Apache SSL module and HTTPS virtual host.
-- Tested HTTPS access using Firefox.
-- Analysed TLS Client Hello and Server Hello packets.
-- Identified the negotiated TLS 1.3 version.
-- Identified the cipher suite `TLS_AES_128_GCM_SHA256`.
-- Inspected encrypted Application Data using Wireshark.
+**Activities performed:**
 
-Documentation: `documentation/03-ssl-tls-configuration.md`
+- Generated a self-signed SSL certificate using OpenSSL.
+- Verified the certificate and private key files.
+- Enabled the Apache SSL module.
+- Configured Apache to use the generated certificate.
+- Enabled the default SSL site.
+- Tested HTTPS access using Firefox.
+- Captured TLS traffic using Wireshark.
+- Inspected Client Hello and Server Hello packets.
+- Examined encrypted TLS Application Data.
+
+**Key findings:**
+
+- Successfully configured Apache to serve HTTPS traffic.
+- Identified the negotiated TLS 1.3 version.
+- Observed the cipher suite `TLS_AES_128_GCM_SHA256`.
+- Confirmed that HTTPS application data was encrypted in the packet capture.
+
+**Documentation:** [View Exercise 3 – SSL/TLS Configuration](documentation/03-ssl-tls-configuration.md)
 
 ### Exercise 4: HTTP vs HTTPS Traffic Analysis and Security Comparison
 
-- Captured HTTP traffic and inspected readable communication.
-- Used Follow TCP Stream to examine HTTP requests and responses.
+**Activities performed:**
+
+- Captured HTTP traffic using Wireshark.
+- Inspected readable HTTP requests and responses.
+- Used Follow TCP Stream to examine webpage content.
 - Captured HTTPS traffic.
-- Inspected TLS Application Data.
-- Compared encrypted and unencrypted network communication.
+- Inspected encrypted TLS Application Data.
+- Compared the security characteristics of HTTP and HTTPS.
 
-Documentation: `documentation/04-https-analysis-and-comparison.md`
+**Key learning:** HTTP communication was readable in the packet capture, while HTTPS application data was encrypted and not directly readable.
 
-## Key Findings
+**Documentation:** [View Exercise 4 – HTTP vs HTTPS Comparison](documentation/04-https-analysis-and-comparison.md)
 
-| Area | Observation |
-|---|---|
-| HTTP | Application content was readable in the packet capture. |
-| HTTPS | Application data was protected using TLS encryption. |
-| TLS Version | TLS 1.3 was negotiated. |
-| Cipher Suite | TLS_AES_128_GCM_SHA256 |
-| Wireshark | Successfully identified HTTP and TLS traffic. |
+## HTTP vs HTTPS Security Comparison
 
-## Tools and Technologies
+| Feature | HTTP | HTTPS |
+|---|---|---|
+| Default Port | 80 | 443 |
+| Encryption | No transport encryption | Uses TLS encryption |
+| Data Visibility | Application content can be readable | Application content is encrypted |
+| Data Integrity Protection | Not provided by HTTP itself | Provided by TLS |
+| Server Authentication | No certificate-based authentication | Uses certificates when properly validated |
 
-- Kali Linux
-- Apache HTTP Server
-- OpenSSL
-- Wireshark
-- Mozilla Firefox
-- HTML, CSS and JavaScript
-- Oracle VirtualBox
+## Key Security Findings
+
+During the practical exercises, I observed the following:
+
+1. Apache can host web applications and serve web pages over HTTP and HTTPS.
+2. HTTP requests and responses can expose readable application content in packet captures.
+3. OpenSSL can generate certificates and private keys for HTTPS configuration.
+4. A self-signed certificate can trigger a browser security warning because it is not issued by a publicly trusted Certificate Authority.
+5. Wireshark can reveal important details about TLS handshake communication.
+6. TLS 1.3 was identified during the HTTPS handshake analysis.
+7. HTTPS encrypts application data, making the captured application payload unreadable without the appropriate decryption capability.
 
 ## Security Lessons Learned
 
-1. HTTP does not encrypt application data in transit.
-2. HTTPS uses TLS to protect data exchanged between a browser and a web server.
-3. Wireshark helps security analysts inspect and understand network traffic.
-4. TLS handshakes establish the security parameters used to protect communication.
-5. Proper certificate validation is important for establishing trust in HTTPS connections.
+This project improved my understanding of:
 
-## Important Lab Notes
+- Web server installation and administration.
+- HTTP request and response analysis.
+- SSL/TLS certificate generation and configuration.
+- HTTPS communication and encryption.
+- TLS handshake inspection.
+- Network traffic analysis using Wireshark.
+- The importance of encryption in protecting information in transit.
 
-- This project used a self-signed certificate for educational purposes.
-- The certificate is not intended for production websites.
-- The login application is a demonstration and does not implement production-grade authentication.
-- All practical activities were performed in a virtual lab environment.
+I also learned that a self-signed certificate is suitable for a controlled learning environment but should not be treated as a trusted production certificate.
 
 ## Project Structure
 
@@ -116,6 +163,10 @@ apache-web-server-login-security-lab/
 ├── README.md
 │
 ├── screenshots/
+│   ├── Exercise 1 screenshots
+│   ├── Exercise 2 screenshots
+│   ├── Exercise 3 screenshots
+│   └── Exercise 4 screenshots
 │
 └── documentation/
     ├── 01-apache-and-login-application.md
@@ -124,12 +175,33 @@ apache-web-server-login-security-lab/
     └── 04-https-analysis-and-comparison.md
 ```
 
+## Screenshots and Evidence
+
+The `screenshots/` directory contains the practical evidence collected during the four exercises.
+
+The documentation files also include links to their corresponding screenshots, allowing readers to review the practical activities and findings.
+
+[View all project screenshots](screenshots/)
+
+## Conclusion
+
+Through this project, I gained hands-on experience installing and configuring an Apache web server, testing a basic login application, analysing HTTP traffic, configuring HTTPS with SSL/TLS, and inspecting encrypted network communication using Wireshark.
+
+The comparison between HTTP and HTTPS helped me understand the importance of encryption in protecting application data during transmission.
+
+These practical exercises have strengthened my foundational skills in web security, network traffic analysis, and security monitoring as I continue developing towards a career as a SOC Analyst.
+
 ## Author
+
+**Abayomi Michael Adehunmeji**
 
 **Mycolee SecureTech**
 
 Cybersecurity Student | SOC Analyst in Training
 
-GitHub: https://github.com/mycolee-securetech
+- **GitHub:** [Mycolee SecureTech](https://github.com/mycolee-securetech)
+- **LinkedIn:** [Connect with me](https://www.linkedin.com/in/abayomi-adehunmeji-499174371/)
 
-LinkedIn: https://www.linkedin.com/in/abayomi-adehunmeji-499174371/
+---
+
+*This project was completed as part of my hands-on cybersecurity learning and portfolio development journey.*
